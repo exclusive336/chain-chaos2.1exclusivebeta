@@ -311,7 +311,7 @@ upd();ub()};
   if(!money)throw Error('Saldo BN tidak ditemukan');
   if(money.value<amount)throw Error('Saldo BN di SAVE B5 tidak cukup');
   // Skip the four bitmaps, three delta lists and three equipment values.
-  for(let i=0;i<4;i++){v=readVar(plain,p);p=v.end+v.value;if(p>plain.length)throw Error('Data bitmap rusak')}
+  for(let i=0;i<5;i++){v=readVar(plain,p);p=v.end+v.value;if(p>plain.length)throw Error('Data bitmap rusak')}
   for(let i=0;i<3;i++){const list=readVar(plain,p);p=list.end;for(let j=0;j<list.value;j++){const item=readVar(plain,p);p=item.end}}
   for(let i=0;i<3;i++){v=readVar(plain,p);p=v.end}
   const jsonLen=readVar(plain,p),jsonStart=jsonLen.end,jsonEnd=jsonStart+jsonLen.value;
