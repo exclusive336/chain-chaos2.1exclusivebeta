@@ -116,7 +116,7 @@ button.on,.chp button.on{background:linear-gradient(135deg,#7c3aed,#c026d3);box-
 #ts div{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .pc.fu,.pc.fd,.pc.fu.b,.pc.fd.b{animation:none}
 .lw h1{filter:none}.lk{transition:none;box-shadow:0 1px 6px #d8b4fe}.lk.on,.lk:focus{transform:scale(1.06);box-shadow:0 0 0 3px #fff,0 0 0 5px #d4a24c}#md>div{background:var(--cd);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
-.pl button{padding:2px 8px;font-size:12px;border-radius:99px;margin-right:6px}.pl .lk.on{color:var(--dn);border-color:var(--dn)}
+.pl button{padding:2px 8px;font-size:12px;border-radius:99px;margin-right:6px}.pl .like-btn{min-width:0;width:auto;height:auto;min-height:0;padding:2px 8px;font-size:12px;line-height:1.35;border-radius:99px;margin-right:6px;display:inline-flex;align-items:center;gap:3px;box-shadow:none;transform:none}.pl .like-btn.on{color:var(--dn);border-color:var(--dn);background:color-mix(in srgb,var(--dn) 8%,var(--cd))}.pl .like-btn:active{transform:none;opacity:.75}
 .chp{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chp button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .num{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.bc p+.bt,.bc p+button{margin-top:8px}
 </style></head><body>
@@ -250,7 +250,7 @@ function upd(){let dr=0,u=0,d=0;V.forEach((s,i)=>{const e=rows[i],c=s.p/s.o-1;if
  if(e.classList.contains("op")){e.querySelector(".inf").innerHTML=`Punya: <b>${s.h.toFixed(2)}</b> unit (${m(s.h*s.p)}) · Keamanan: ${"■".repeat(s.sec)}${"□".repeat(5-s.sec)}<br>Jenis drama: ${({L:"data bocor",R:"rug pull",H:"peretasan",C:"skandal CEO",F:"hard fork",A:"audit",W:"paus",G:"regulator",B:"bridge",D:"airdrop"})[s.y]} · Audit berikutnya ${m(200*(s.sec+1))}`}});
 const w=nwf();$("#cs").textContent=m(S.cash);$("#nw").innerHTML=m(w)+` <span class="${w>=pw?"up":"dn"}">${w>=pw?"▲":"▼"}</span>`;pw=w;$("#dr").innerHTML=`<span class="up">▲${u}</span> <span class="dn">▼${d}</span> 🔥${dr}`;const bd=$("#bd");bd.hidden=!nu||tab==1;bd.textContent=nu>99?"99+":nu}
 function rf(){if(tab==2)return rw();dirty=0;const iv=$("#ci"),val=iv?iv.value:"",foc=iv&&document.activeElement==iv,L=F.filter(p=>flt==4?FL.has(p.h):ok(V[p.s])).slice(0,40);
-$("#fd").innerHTML='<div class="tr">'+TR()+'</div>'+(L.map(p=>`<div class="po${p.tg?" nw":""}${VF.has(p.h)?" of":""}" data-id="${p.id}"><div class="av">${p.e}</div><div class="pb"><div class="ph"><b class="hd" data-h="${p.h}">${p.h=='@kamu'?'@'+S.nm:p.h}</b>${VF.has(p.h)?" ✅":""} ${p.tg?`<i class="tg">${p.tg}</i> `:""}${p.b||V[p.s].t} · ${ago(p.ts)}</div><div class="pt">${p.x}</div>${p.im||''}<div class="pl"><button data-a="l" class="lk${p.lk?" on":""}">❤ ${p.l}</button><button data-a="c">💬 ${p.c.length}</button><button data-a="r">🔁 ${p.r}</button></div>${oc!=p.id&&p.c.length?`<div class="pv"><b>${p.c[p.c.length-1].h}</b> ${p.c[p.c.length-1].x}</div>`:''}${oc==p.id?`<div class="cm">${p.c.map(c=>`<div><b>${c.h}</b> ${c.x}</div>`).join("")}<div class="cb"><input id="ci" maxlength="140" placeholder="Tulis komentar..." enterkeyhint="send"><button data-a="s">Kirim</button></div></div>`:""}</div></div>`).join("")||'<div class="em">Belum ada kicauan di filter ini. Tunggu drama berikutnya atau ganti filter.</div>');const n=$("#ci");if(n){n.value=val;if(foc)n.focus()}}
+$("#fd").innerHTML='<div class="tr">'+TR()+'</div>'+(L.map(p=>`<div class="po${p.tg?" nw":""}${VF.has(p.h)?" of":""}" data-id="${p.id}"><div class="av">${p.e}</div><div class="pb"><div class="ph"><b class="hd" data-h="${p.h}">${p.h=='@kamu'?'@'+S.nm:p.h}</b>${VF.has(p.h)?" ✅":""} ${p.tg?`<i class="tg">${p.tg}</i> `:""}${p.b||V[p.s].t} · ${ago(p.ts)}</div><div class="pt">${p.x}</div>${p.im||''}<div class="pl"><button data-a="l" class="like-btn${p.lk?" on":""}">❤ ${p.l}</button><button data-a="c">💬 ${p.c.length}</button><button data-a="r">🔁 ${p.r}</button></div>${oc!=p.id&&p.c.length?`<div class="pv"><b>${p.c[p.c.length-1].h}</b> ${p.c[p.c.length-1].x}</div>`:''}${oc==p.id?`<div class="cm">${p.c.map(c=>`<div><b>${c.h}</b> ${c.x}</div>`).join("")}<div class="cb"><input id="ci" maxlength="140" placeholder="Tulis komentar..." enterkeyhint="send"><button data-a="s">Kirim</button></div></div>`:""}</div></div>`).join("")||'<div class="em">Belum ada kicauan di filter ini. Tunggu drama berikutnya atau ganti filter.</div>');const n=$("#ci");if(n){n.value=val;if(foc)n.focus()}}
 function sv(){if(window.RS)return;try{localStorage.setItem("cc1",JSON.stringify({c:S.cash,v:V.map(s=>[s.h,s.sec,s.w]),b:[S.sv,S.ln,S.pj],a:AS.map(a=>a.n),t:ST.map(s=>s.h),tb:ST.map(s=>s.cb||0),x:{mc:S.mc,mcl:S.mcl,day:S.day,sk:S.sk,rep:S.rep,gw:S.gw,gl:S.gl,fl:[...FL],bk:S.bk,hu:S.hu,en:S.en,hp:S.hp,fo:S.fo,jc:S.jc,adm:S.adm,gd:GD.map(g=>g.n),lv:S.lv,xp:S.xp,tt:S.tt,sc:S.sc,ac:S.ac,ti:S.ti,lg:S.lg,sd:S.sd,pk:S.pk,mu:S.mu,dk:S.dk,df:S.df,nm:S.nm,pay:S.pay,ar:S.ar,dl:S.dl,started:S.started,ds:S.ds,qs:S.qs,dsp:S.dsp}}))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem("cc1")||"null");if(d&&d.c>0){S.cash=d.c;d.v.forEach((a,i)=>{V[i].h=a[0];V[i].sec=a[1];V[i].w=a[2]});if(d.b){[S.sv,S.ln,S.pj]=d.b;d.a.forEach((n,i)=>AS[i]&&(AS[i].n=n))}if(d.t)d.t.forEach((h,i)=>ST[i]&&(ST[i].h=h));if(d.tb)d.tb.forEach((c,i)=>ST[i]&&(ST[i].cb=c));if(d.x){if(d.x.gd)d.x.gd.forEach((n,i)=>GD[i]&&(GD[i].n=n));Object.assign(S,d.x);(d.x.fl||[]).forEach(h=>FL.add(h))}}}catch(e){}
 mk.onclick=e=>{if(e.target.classList.contains("sl"))return;const row=e.target.closest(".r");if(!row)return;const s=V[+row.dataset.i],b=e.target.closest("button");
@@ -280,6 +280,7 @@ function clk(){const d=new Date();$("#ck").textContent="v"+VER+" EXCLUSIVE · "+
 function bp(h,e,x,tg){post(h,e,x,V[0],tg,r(400),r(40));F[0].b="🏦"}
 function ub(){ubk();const w=nwf();$("#b0").textContent=m(w);$("#b1").textContent=m(S.sv);$("#b2").textContent=m(S.ln);$("#b3").textContent=m(S.pj);$("#b2l").textContent=m(Math.max(0,Math.max(5000,(w+S.ln+S.pj)*.5)-S.ln));AS.forEach((a,i)=>{$("#aN"+i).textContent=`Punya ${+a.n.toFixed(1)} · ${m(a.n*a.p)}`;$("#aP"+i).textContent=m(a.p)})}
 $("#bk").innerHTML=`<div class="wc"><small>Kekayaan bersih</small><b id="b0"></b><small>Semua aset + tabungan − utang</small></div><div class="bc"><h3>💰 Tabungan</h3><p>Saldo <b id="b1"></b> · bunga 0,5%/mnt, aman</p><div class="bt"><button data-k="sv+">Setor</button><button data-k="sv-">Tarik</button></div></div><div class="bc"><h3>🏛️ Pinjaman Resmi</h3><p>Utang <b id="b2"></b> · bunga 1,5%/mnt · sisa limit <b id="b2l"></b></p><div class="bt"><button data-k="ln+">Ajukan Rp30 jt</button><button data-k="ln-">Lunasi</button></div></div><div class="bc pj"><h3>📱 Pinjol Kilat</h3><p>Utang <b id="b3"></b> · bunga 13%/mnt, penagih galak. Utang menumpuk bikin asetmu disita!</p><div class="bt"><button data-k="pj+">Cair Rp15 jt</button><button data-k="pj-">Lunasi</button></div></div><h3>🏘️ Aset</h3>`+AS.map((a,i)=>`<div class="r"><div class="rm"><div class="tk"><b>${a.e} ${a.nm}</b><small id="aN${i}"></small></div><div class="pc"><b id="aP${i}"></b></div></div><div class="bt" style="padding:0 12px 12px"><button data-k="a+${i}">Beli 1</button><span class="sr"><input type="range" class="sl" id="as${i}" min="10" max="100" step="10" value="50"><button data-k="a-${i}">Jual 50%</button></span></div></div>`).join("");
+$("#bk").insertAdjacentHTML("afterbegin",`<div class="bc" id="bn-cc-bridge"><h3>🔁 Transfer BLACKNODE → Chain Chaos</h3><p>Tempel SAVE B5 dari BLACKNODE. Pilih jumlah BN yang dipindahkan. Kurs 1 BN = 100.000.000 CC. Batas gabungan 7 BN per 3 hari.</p><textarea id="bn-b5-in" rows="3" style="width:100%;margin-top:8px;resize:vertical" placeholder="Tempel kode SAVE B5 di sini"></textarea><div class="cb"><input id="bn-b5-amount" type="number" min="1" max="7" step="1" value="1" placeholder="Jumlah BN"><button id="bn-b5-transfer">Transfer BN → CC</button></div><p id="bn-b5-status" class="ck" style="margin-top:8px">Saldo CC akan masuk ke kas Chain Chaos. SAVE B5 baru wajib diimpor kembali ke BLACKNODE agar saldo BN berkurang.</p><textarea id="bn-b5-out" rows="3" readonly style="width:100%;margin-top:8px;resize:vertical" placeholder="SAVE B5 hasil transfer akan muncul di sini"></textarea><div class="bt"><button id="bn-b5-copy" disabled>Salin SAVE B5 baru</button></div></div>`);
 $("#bk").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.k||!once('bk'))return;const k=b.dataset.k;
 if(k=="sv+"){const x=S.cash*BPC();if(!(x>=1))return msg("Kas habis.");S.cash-=x;S.sv+=x}
 else if(k=="sv-"){const x=S.sv*BPC();S.cash+=x;S.sv-=x}
@@ -289,6 +290,62 @@ else if(k=="pj+"){S.pj+=1000;S.cash+=1000;bp("@anon_leaker","🎭","Ada yang bar
 else if(k=="pj-"){const x=Math.min(S.cash,S.pj);S.cash-=x;S.pj-=x}
 else{const a=AS[+k.slice(2)],ix=+k.slice(2);if(k[1]=="+"){if(S.cash<a.p)return msg("Kas kurang.");S.cash-=a.p;a.n++}else{if(a.n<=0)return msg('Aset belum dimiliki.');const q=a.n*(+$('#as'+ix).value/100);S.cash+=q*a.p;a.n-=q}}
 upd();ub()};
+// SAVE B5 bridge: decrypt the authentic BLACKNODE B5 payload, safely reduce BN,
+// preserve every other field, then re-encrypt it for import back into BLACKNODE.
+(()=>{
+ const RATE=100000000,LIMIT=7,WINDOW=259200000,AAD=new TextEncoder().encode('BLACKNODE-B5');
+ const b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+       unb64=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ let keyPromise=null;
+ const getKey=()=>keyPromise||(keyPromise=(async()=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(['CC DEVELOPER','BLACKNODE','B5','x9Qv-77k'].join('|'))),'AES-GCM',false,['decrypt','encrypt']))());
+ const readVar=(b,st)=>{let p=st,n=0,m=1,x;do{if(p>=b.length)throw Error('B5 terpotong');x=b[p++];n+=(x&127)*m;m*=128;if(m>Number.MAX_SAFE_INTEGER)throw Error('Angka B5 terlalu besar')}while(x&128);return {value:n,start:st,end:p}};
+ const putVar=n=>{n=Math.max(0,Math.floor(n));const a=[];while(n>=128){a.push(n%128+128);n=Math.floor(n/128)}a.push(n);return a};
+ async function rewrite(code,amount){
+  code=code.trim();if(!code.startsWith('B5.'))throw Error('Format harus SAVE B5 dari BLACKNODE');
+  const blob=unb64(code.slice(3));if(blob.length<29)throw Error('SAVE B5 tidak lengkap');
+  const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12),additionalData:AAD,tagLength:64},await getKey(),blob.slice(12)));
+  let p=0,v=readVar(plain,p);if(v.value!==5)throw Error('Versi SAVE B5 tidak didukung');p=v.end;
+  v=readVar(plain,p);p=v.end+v.value;if(p>plain.length)throw Error('Nama save rusak');
+  let money=null;
+  for(let i=0;i<17;i++){v=readVar(plain,p);if(i===2)money=v;p=v.end}
+  if(!money)throw Error('Saldo BN tidak ditemukan');
+  if(money.value<amount)throw Error('Saldo BN di SAVE B5 tidak cukup');
+  // Skip the four bitmaps, three delta lists and three equipment values.
+  for(let i=0;i<5;i++){v=readVar(plain,p);p=v.end+v.value;if(p>plain.length)throw Error('Data bitmap rusak')}
+  for(let i=0;i<3;i++){v=readVar(plain,p);p=v.end;for(let j=0;j<v.value;j++){v=readVar(plain,p);p=v.end}}
+  for(let i=0;i<3;i++){v=readVar(plain,p);p=v.end}
+  const jsonLen=readVar(plain,p),jsonStart=jsonLen.end,jsonEnd=jsonStart+jsonLen.value;
+  if(jsonEnd!==plain.length)throw Error('Struktur SAVE B5 tidak cocok');
+  const newJson=plain.slice(jsonStart,jsonEnd);
+  // Keep the existing BLACKNODE CC/exchange metadata unchanged; CC is credited only in this game.
+  const next=[...plain.slice(0,money.start),...putVar(money.value-amount),...plain.slice(money.end,jsonLen.start),...putVar(newJson.length),...newJson];
+  const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:64},await getKey(),Uint8Array.from(next))),out=new Uint8Array(12+cipher.length);out.set(iv);out.set(cipher,12);
+  return {code:'B5.'+b64u(out),balance:money.value};
+ }
+ function usage(){try{return JSON.parse(localStorage.getItem('cc_bn_bridge_usage')||'{"start":0,"used":0,"hashes":[]}')}catch(e){return {start:0,used:0,hashes:[]}}}
+ async function digest(s){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));return [...h].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ const status=t=>{const e=$('#bn-b5-status');if(e)e.textContent=t};
+ $('#bn-b5-transfer').onclick=async()=>{
+  const code=$('#bn-b5-in').value.trim(),amount=Number($('#bn-b5-amount').value),btn=$('#bn-b5-transfer');
+  if(!Number.isSafeInteger(amount)||amount<1||amount>LIMIT)return status('Masukkan jumlah BN bulat 1–7.');
+  if(!code)return status('Tempel SAVE B5 terlebih dahulu.');
+  btn.disabled=true;status('Memeriksa SAVE B5…');
+  try{
+   const hash=await digest(code),u=usage(),now=Date.now(),active=now-(Number(u.start)||0)<WINDOW,used=active?Math.max(0,Number(u.used)||0):0,hashes=active?(u.hashes||[]):[];
+   if(hashes.includes(hash))throw Error('SAVE B5 ini sudah pernah dipakai di perangkat ini. Gunakan save terbaru dari BLACKNODE.');
+   if(used+amount>LIMIT)throw Error('Batas gabungan 7 BN per 3 hari tercapai.');
+   const result=await rewrite(code,amount),gain=amount*RATE;
+   if(!Number.isSafeInteger(Math.floor(S.cash+gain)))throw Error('Saldo Chain Chaos terlalu besar.');
+   S.cash+=gain;sv();upd();ub();
+   localStorage.setItem('cc_bn_bridge_usage',JSON.stringify({start:used===0?now:(Number(u.start)||now),used:used+amount,hashes:[...hashes,hash].slice(-30)}));
+   $('#bn-b5-out').value=result.code;$('#bn-b5-copy').disabled=false;
+   status('Berhasil: '+amount+' BN → '+gain.toLocaleString('id-ID')+' CC. Sekarang impor SAVE B5 baru ke BLACKNODE untuk mengurangi saldo BN di sana. Jangan gunakan SAVE B5 lama lagi.');
+   msg('Transfer '+amount+' BN → '+gain.toLocaleString('id-ID')+' CC berhasil.');
+  }catch(e){status('Gagal: '+(e.message||'SAVE B5 tidak valid'));}
+  finally{btn.disabled=false}
+ };
+ $('#bn-b5-copy').onclick=async()=>{const v=$('#bn-b5-out').value;if(!v)return;try{await navigator.clipboard.writeText(v);status('SAVE B5 baru berhasil disalin. Impor ke BLACKNODE sekarang.')}catch(e){$('#bn-b5-out').focus();$('#bn-b5-out').select();status('Pilih lalu salin kode SAVE B5 dari kotak hasil.')}};
+})();
 const TK=[["🧾","Asuransi Dompet","Mengganti 1 kerugian dari kebocoran, hack, rug pull, atau bridge jebol.",300,"i"],["🎣","Pancing Drama","Memicu rumor di satu server acak. Siap cuan atau rungkad.",100,"x"],["📣","Tim Buzzer","Server ⭐ Pantau naik 1,5%, untung maksimal Rp1 jt per pakai. Cooldown 1 menit.",179e6/K,"z"],["🛡️","Audit Massal","Keamanan +1 di semua server yang kamu pegang.",500,"a"],['🧠','Kursus Analisis','Level analis +1: peluang selamat dari kebocoran naik 3%. Maksimal 5.',600,'k'],['🔔','Alarm Drama','3 rumor berikutnya muncul sebagai notifikasi.',150,'l'],['🧢','Merch Chain Chaos','Pamer gaya: reputasi +5 di Peringkat.',50,'m'],['🩺','Check-up Dokter','Pulihkan kesehatan jadi 100.',120,'dr'],['💆','Pijat Refleksi','Energi +40.',150,'ms'],['⚖️','Pengacara Utang','Negosiasi: utang pinjol dipotong 50%.',450,'lw'],['📊','Konsultan Investasi','Menyebut saham terkuat dan terlemah saat ini.',150,'kv'],['📱','Admin Medsos','Reputasi +3 dan 50 pengikut.',200,'ad']];
 function tu(){$("#ins").textContent=S.ins+' · Level analis '+S.sk+' · Reputasi '+S.rep+(S.fs>0?' · ⚡ FLASH SALE -50%':'');document.querySelectorAll('#tk .tp').forEach(e=>e.textContent=m(+e.dataset.p*(S.fs>0?.5:1)))}
 $("#tk").innerHTML=`<div class="wc"><small>Toko Jasa · layanan dan bantuan</small><b>🛠️ Jasa</b><small>Asuransi aktif: <span id="ins">0</span></small></div>`+TK.map((t,i)=>`<div class="bc"><h3>${t[0]} ${t[1]}</h3><p>${t[2]}</p><div class="bt"><b style="align-self:center" class="tp" data-p="${t[3]}">${m(t[3])}</b><button data-k="${i}">Beli</button></div></div>`).join("");
