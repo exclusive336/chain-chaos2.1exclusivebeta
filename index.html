@@ -300,7 +300,7 @@ upd();ub()};
  const getKey=()=>keyPromise||(keyPromise=(async()=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(['CC DEVELOPER','BLACKNODE','B5','x9Qv-77k'].join('|'))),'AES-GCM',false,['decrypt','encrypt']))());
  const readVar=(b,st)=>{let p=st,n=0,m=1,x;do{if(p>=b.length)throw Error('B5 terpotong');x=b[p++];n+=(x&127)*m;m*=128;if(m>Number.MAX_SAFE_INTEGER)throw Error('Angka B5 terlalu besar')}while(x&128);return {value:n,start:st,end:p}};
  const putVar=n=>{n=Math.max(0,Math.floor(n));const a=[];while(n>=128){a.push(n%128+128);n=Math.floor(n/128)}a.push(n);return a};
- async function rewrite(code,amount){
+ async function rewrite(code,amount,now){
   code=code.trim();if(!code.startsWith('B5.'))throw Error('Format harus SAVE B5 dari BLACKNODE');
   const blob=unb64(code.slice(3));if(blob.length<29)throw Error('SAVE B5 tidak lengkap');
   const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12),additionalData:AAD,tagLength:64},await getKey(),blob.slice(12)));
@@ -316,8 +316,14 @@ upd();ub()};
   for(let i=0;i<3;i++){v=readVar(plain,p);p=v.end}
   const jsonLen=readVar(plain,p),jsonStart=jsonLen.end,jsonEnd=jsonStart+jsonLen.value;
   if(jsonEnd!==plain.length)throw Error('Struktur SAVE B5 tidak cocok');
-  const newJson=plain.slice(jsonStart,jsonEnd);
-  // Keep the existing BLACKNODE CC/exchange metadata unchanged; CC is credited only in this game.
+  let meta;try{meta=JSON.parse(new TextDecoder().decode(plain.slice(jsonStart,jsonEnd)))}catch(e){throw Error('Metadata SAVE B5 rusak')}
+  const ex=meta.exchange&&typeof meta.exchange==='object'?meta.exchange:{windowStart:0,usedBN:0,history:[]};
+  const active=now-(Number(ex.windowStart)||0)<WINDOW,used=active?Math.max(0,Number(ex.usedBN)||0):0;
+  if(used+amount>LIMIT)throw Error('Batas gabungan 7 BN per 3 hari tercapai.');
+  const cc=Math.max(0,Math.floor(Number(meta.cc)||0));
+  meta.cc=cc;
+  meta.exchange={windowStart:used===0?now:(Number(ex.windowStart)||now),usedBN:used+amount,history:[...(Array.isArray(ex.history)?ex.history:[]),{type:'BN → CC',bn:amount,cc:amount*RATE,t:now}].slice(-20)};
+  const newJson=new TextEncoder().encode(JSON.stringify(meta));
   const next=[...plain.slice(0,money.start),...putVar(money.value-amount),...plain.slice(money.end,jsonLen.start),...putVar(newJson.length),...newJson];
   const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:64},await getKey(),Uint8Array.from(next))),out=new Uint8Array(12+cipher.length);out.set(iv);out.set(cipher,12);
   return {code:'B5.'+b64u(out),balance:money.value};
@@ -331,13 +337,12 @@ upd();ub()};
   if(!code)return status('Tempel SAVE B5 terlebih dahulu.');
   btn.disabled=true;status('Memeriksa SAVE B5…');
   try{
-   const hash=await digest(code),u=usage(),now=Date.now(),active=now-(Number(u.start)||0)<WINDOW,used=active?Math.max(0,Number(u.used)||0):0,hashes=active?(u.hashes||[]):[];
+   const hash=await digest(code),u=usage(),now=Date.now(),hashes=u.hashes||[];
    if(hashes.includes(hash))throw Error('SAVE B5 ini sudah pernah dipakai di perangkat ini. Gunakan save terbaru dari BLACKNODE.');
-   if(used+amount>LIMIT)throw Error('Batas gabungan 7 BN per 3 hari tercapai.');
-   const result=await rewrite(code,amount),gain=amount*RATE;
+   const result=await rewrite(code,amount,now),gain=amount*RATE;
    if(!Number.isSafeInteger(Math.floor(S.cash+gain)))throw Error('Saldo Chain Chaos terlalu besar.');
    S.cash+=gain;sv();upd();ub();
-   localStorage.setItem('cc_bn_bridge_usage',JSON.stringify({start:used===0?now:(Number(u.start)||now),used:used+amount,hashes:[...hashes,hash].slice(-30)}));
+   localStorage.setItem('cc_bn_bridge_usage',JSON.stringify({hashes:[...hashes,hash].slice(-30)}));
    $('#bn-b5-out').value=result.code;$('#bn-b5-copy').disabled=false;
    status('Berhasil: '+amount+' BN → '+gain.toLocaleString('id-ID')+' CC. Sekarang impor SAVE B5 baru ke BLACKNODE untuk mengurangi saldo BN di sana. Jangan gunakan SAVE B5 lama lagi.');
    msg('Transfer '+amount+' BN → '+gain.toLocaleString('id-ID')+' CC berhasil.');
