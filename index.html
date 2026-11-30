@@ -280,7 +280,7 @@ function clk(){const d=new Date();$("#ck").textContent="v"+VER+" EXCLUSIVE · "+
 function bp(h,e,x,tg){post(h,e,x,V[0],tg,r(400),r(40));F[0].b="🏦"}
 function ub(){ubk();const w=nwf();$("#b0").textContent=m(w);$("#b1").textContent=m(S.sv);$("#b2").textContent=m(S.ln);$("#b3").textContent=m(S.pj);$("#b2l").textContent=m(Math.max(0,Math.max(5000,(w+S.ln+S.pj)*.5)-S.ln));AS.forEach((a,i)=>{$("#aN"+i).textContent=`Punya ${+a.n.toFixed(1)} · ${m(a.n*a.p)}`;$("#aP"+i).textContent=m(a.p)})}
 $("#bk").innerHTML=`<div class="wc"><small>Kekayaan bersih</small><b id="b0"></b><small>Semua aset + tabungan − utang</small></div><div class="bc"><h3>💰 Tabungan</h3><p>Saldo <b id="b1"></b> · bunga 0,5%/mnt, aman</p><div class="bt"><button data-k="sv+">Setor</button><button data-k="sv-">Tarik</button></div></div><div class="bc"><h3>🏛️ Pinjaman Resmi</h3><p>Utang <b id="b2"></b> · bunga 1,5%/mnt · sisa limit <b id="b2l"></b></p><div class="bt"><button data-k="ln+">Ajukan Rp30 jt</button><button data-k="ln-">Lunasi</button></div></div><div class="bc pj"><h3>📱 Pinjol Kilat</h3><p>Utang <b id="b3"></b> · bunga 13%/mnt, penagih galak. Utang menumpuk bikin asetmu disita!</p><div class="bt"><button data-k="pj+">Cair Rp15 jt</button><button data-k="pj-">Lunasi</button></div></div><h3>🏘️ Aset</h3>`+AS.map((a,i)=>`<div class="r"><div class="rm"><div class="tk"><b>${a.e} ${a.nm}</b><small id="aN${i}"></small></div><div class="pc"><b id="aP${i}"></b></div></div><div class="bt" style="padding:0 12px 12px"><button data-k="a+${i}">Beli 1</button><span class="sr"><input type="range" class="sl" id="as${i}" min="10" max="100" step="10" value="50"><button data-k="a-${i}">Jual 50%</button></span></div></div>`).join("");
-$("#bk").insertAdjacentHTML("afterbegin",`<div class="bc" id="bn-cc-bridge"><h3>🔁 Transfer BLACKNODE → Chain Chaos</h3><p>Tempel SAVE B5 dari BLACKNODE. Pilih jumlah BN yang dipindahkan. Kurs 1 BN = 100.000.000 CC. Batas gabungan 7 BN per 3 hari.</p><textarea id="bn-b5-in" rows="3" style="width:100%;margin-top:8px;resize:vertical" placeholder="Tempel kode SAVE B5 di sini"></textarea><div class="cb"><input id="bn-b5-amount" type="number" min="1" max="7" step="1" value="1" placeholder="Jumlah BN"><button id="bn-b5-transfer">Transfer BN → CC</button></div><p id="bn-b5-status" class="ck" style="margin-top:8px">Saldo CC akan masuk ke kas Chain Chaos. SAVE B5 baru wajib diimpor kembali ke BLACKNODE agar saldo BN berkurang.</p><textarea id="bn-b5-out" rows="3" readonly style="width:100%;margin-top:8px;resize:vertical" placeholder="SAVE B5 hasil transfer akan muncul di sini"></textarea><div class="bt"><button id="bn-b5-copy" disabled>Salin SAVE B5 baru</button></div></div>`);
+$("#bk").insertAdjacentHTML("afterbegin",`<div class="bc" id="bn-cc-bridge"><h3>⏳ Transfer BLACKNODE → Chain Chaos</h3><p>COMING SOON — fitur transfer sedang diperbaiki. Simpan SAVE B5 BLACKNODE milikmu dengan aman dan jangan lakukan transfer melalui versi lama.</p></div>`);
 $("#bk").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.k||!once('bk'))return;const k=b.dataset.k;
 if(k=="sv+"){const x=S.cash*BPC();if(!(x>=1))return msg("Kas habis.");S.cash-=x;S.sv+=x}
 else if(k=="sv-"){const x=S.sv*BPC();S.cash+=x;S.sv-=x}
@@ -290,67 +290,8 @@ else if(k=="pj+"){S.pj+=1000;S.cash+=1000;bp("@anon_leaker","🎭","Ada yang bar
 else if(k=="pj-"){const x=Math.min(S.cash,S.pj);S.cash-=x;S.pj-=x}
 else{const a=AS[+k.slice(2)],ix=+k.slice(2);if(k[1]=="+"){if(S.cash<a.p)return msg("Kas kurang.");S.cash-=a.p;a.n++}else{if(a.n<=0)return msg('Aset belum dimiliki.');const q=a.n*(+$('#as'+ix).value/100);S.cash+=q*a.p;a.n-=q}}
 upd();ub()};
-// SAVE B5 bridge: decrypt the authentic BLACKNODE B5 payload, safely reduce BN,
-// preserve every other field, then re-encrypt it for import back into BLACKNODE.
-(()=>{
- const RATE=100000000,LIMIT=7,WINDOW=259200000,AAD=new TextEncoder().encode('BLACKNODE-B5');
- const b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
-       unb64=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
- let keyPromise=null;
- const getKey=()=>keyPromise||(keyPromise=(async()=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(['CC DEVELOPER','BLACKNODE','B5','x9Qv-77k'].join('|'))),'AES-GCM',false,['decrypt','encrypt']))());
- const readVar=(b,st)=>{let p=st,n=0,m=1,x;do{if(p>=b.length)throw Error('B5 terpotong');x=b[p++];n+=(x&127)*m;m*=128;if(m>Number.MAX_SAFE_INTEGER)throw Error('Angka B5 terlalu besar')}while(x&128);return {value:n,start:st,end:p}};
- const putVar=n=>{n=Math.max(0,Math.floor(n));const a=[];while(n>=128){a.push(n%128+128);n=Math.floor(n/128)}a.push(n);return a};
- async function rewrite(code,amount,now){
-  code=code.trim();if(!code.startsWith('B5.'))throw Error('Format harus SAVE B5 dari BLACKNODE');
-  const blob=unb64(code.slice(3));if(blob.length<29)throw Error('SAVE B5 tidak lengkap');
-  const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12),additionalData:AAD,tagLength:64},await getKey(),blob.slice(12)));
-  let p=0,v=readVar(plain,p);if(v.value!==5)throw Error('Versi SAVE B5 tidak didukung');p=v.end;
-  v=readVar(plain,p);p=v.end+v.value;if(p>plain.length)throw Error('Nama save rusak');
-  let money=null;
-  for(let i=0;i<17;i++){v=readVar(plain,p);if(i===2)money=v;p=v.end}
-  if(!money)throw Error('Saldo BN tidak ditemukan');
-  if(money.value<amount)throw Error('Saldo BN di SAVE B5 tidak cukup');
-  // Skip the four bitmaps, three delta lists and three equipment values.
-  for(let i=0;i<5;i++){v=readVar(plain,p);p=v.end+v.value;if(p>plain.length)throw Error('Data bitmap rusak')}
-  for(let i=0;i<3;i++){const list=readVar(plain,p);p=list.end;for(let j=0;j<list.value;j++){const item=readVar(plain,p);p=item.end}}
-  for(let i=0;i<3;i++){v=readVar(plain,p);p=v.end}
-  const jsonLen=readVar(plain,p),jsonStart=jsonLen.end,jsonEnd=jsonStart+jsonLen.value;
-  if(jsonEnd!==plain.length)throw Error('Struktur SAVE B5 tidak cocok');
-  let meta;try{meta=JSON.parse(new TextDecoder().decode(plain.slice(jsonStart,jsonEnd)))}catch(e){throw Error('Metadata SAVE B5 rusak')}
-  const ex=meta.exchange&&typeof meta.exchange==='object'?meta.exchange:{windowStart:0,usedBN:0,history:[]};
-  const active=now-(Number(ex.windowStart)||0)<WINDOW,used=active?Math.max(0,Number(ex.usedBN)||0):0;
-  if(used+amount>LIMIT)throw Error('Batas gabungan 7 BN per 3 hari tercapai.');
-  const cc=Math.max(0,Math.floor(Number(meta.cc)||0));
-  meta.cc=cc;
-  meta.exchange={windowStart:used===0?now:(Number(ex.windowStart)||now),usedBN:used+amount,history:[...(Array.isArray(ex.history)?ex.history:[]),{type:'BN → CC',bn:amount,cc:amount*RATE,t:now}].slice(-20)};
-  const newJson=new TextEncoder().encode(JSON.stringify(meta));
-  const next=[...plain.slice(0,money.start),...putVar(money.value-amount),...plain.slice(money.end,jsonLen.start),...putVar(newJson.length),...newJson];
-  const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:64},await getKey(),Uint8Array.from(next))),out=new Uint8Array(12+cipher.length);out.set(iv);out.set(cipher,12);
-  return {code:'B5.'+b64u(out),balance:money.value};
- }
- function usage(){try{return JSON.parse(localStorage.getItem('cc_bn_bridge_usage')||'{"start":0,"used":0,"hashes":[]}')}catch(e){return {start:0,used:0,hashes:[]}}}
- async function digest(s){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));return [...h].map(x=>x.toString(16).padStart(2,'0')).join('')}
- const status=t=>{const e=$('#bn-b5-status');if(e)e.textContent=t};
- $('#bn-b5-transfer').onclick=async()=>{
-  const code=$('#bn-b5-in').value.trim(),amount=Number($('#bn-b5-amount').value),btn=$('#bn-b5-transfer');
-  if(!Number.isSafeInteger(amount)||amount<1||amount>LIMIT)return status('Masukkan jumlah BN bulat 1–7.');
-  if(!code)return status('Tempel SAVE B5 terlebih dahulu.');
-  btn.disabled=true;status('Memeriksa SAVE B5…');
-  try{
-   const hash=await digest(code),u=usage(),now=Date.now(),hashes=u.hashes||[];
-   if(hashes.includes(hash))throw Error('SAVE B5 ini sudah pernah dipakai di perangkat ini. Gunakan save terbaru dari BLACKNODE.');
-   const result=await rewrite(code,amount,now),gain=amount*RATE;
-   if(!Number.isSafeInteger(Math.floor(S.cash+gain)))throw Error('Saldo Chain Chaos terlalu besar.');
-   S.cash+=gain;sv();upd();ub();
-   localStorage.setItem('cc_bn_bridge_usage',JSON.stringify({hashes:[...hashes,hash].slice(-30)}));
-   $('#bn-b5-out').value=result.code;$('#bn-b5-copy').disabled=false;
-   status('Berhasil: '+amount+' BN → '+gain.toLocaleString('id-ID')+' CC. Sekarang impor SAVE B5 baru ke BLACKNODE untuk mengurangi saldo BN di sana. Jangan gunakan SAVE B5 lama lagi.');
-   msg('Transfer '+amount+' BN → '+gain.toLocaleString('id-ID')+' CC berhasil.');
-  }catch(e){status('Gagal: '+(e.message||'SAVE B5 tidak valid'));}
-  finally{btn.disabled=false}
- };
- $('#bn-b5-copy').onclick=async()=>{const v=$('#bn-b5-out').value;if(!v)return;try{await navigator.clipboard.writeText(v);status('SAVE B5 baru berhasil disalin. Impor ke BLACKNODE sekarang.')}catch(e){$('#bn-b5-out').focus();$('#bn-b5-out').select();status('Pilih lalu salin kode SAVE B5 dari kotak hasil.')}};
-})();
+// BN ↔ CC transfer temporarily disabled while the SAVE B5 bridge is rebuilt.
+
 const TK=[["🧾","Asuransi Dompet","Mengganti 1 kerugian dari kebocoran, hack, rug pull, atau bridge jebol.",300,"i"],["🎣","Pancing Drama","Memicu rumor di satu server acak. Siap cuan atau rungkad.",100,"x"],["📣","Tim Buzzer","Server ⭐ Pantau naik 1,5%, untung maksimal Rp1 jt per pakai. Cooldown 1 menit.",179e6/K,"z"],["🛡️","Audit Massal","Keamanan +1 di semua server yang kamu pegang.",500,"a"],['🧠','Kursus Analisis','Level analis +1: peluang selamat dari kebocoran naik 3%. Maksimal 5.',600,'k'],['🔔','Alarm Drama','3 rumor berikutnya muncul sebagai notifikasi.',150,'l'],['🧢','Merch Chain Chaos','Pamer gaya: reputasi +5 di Peringkat.',50,'m'],['🩺','Check-up Dokter','Pulihkan kesehatan jadi 100.',120,'dr'],['💆','Pijat Refleksi','Energi +40.',150,'ms'],['⚖️','Pengacara Utang','Negosiasi: utang pinjol dipotong 50%.',450,'lw'],['📊','Konsultan Investasi','Menyebut saham terkuat dan terlemah saat ini.',150,'kv'],['📱','Admin Medsos','Reputasi +3 dan 50 pengikut.',200,'ad']];
 function tu(){$("#ins").textContent=S.ins+' · Level analis '+S.sk+' · Reputasi '+S.rep+(S.fs>0?' · ⚡ FLASH SALE -50%':'');document.querySelectorAll('#tk .tp').forEach(e=>e.textContent=m(+e.dataset.p*(S.fs>0?.5:1)))}
 $("#tk").innerHTML=`<div class="wc"><small>Toko Jasa · layanan dan bantuan</small><b>🛠️ Jasa</b><small>Asuransi aktif: <span id="ins">0</span></small></div>`+TK.map((t,i)=>`<div class="bc"><h3>${t[0]} ${t[1]}</h3><p>${t[2]}</p><div class="bt"><b style="align-self:center" class="tp" data-p="${t[3]}">${m(t[3])}</b><button data-k="${i}">Beli</button></div></div>`).join("");
